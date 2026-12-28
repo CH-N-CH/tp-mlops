@@ -32,8 +32,8 @@ stages:
       size: 12261
     - path: src/entrainer.py
       hash: md5
-      md5: acbe427894fbb89c08ef3bf831ba5975
-      size: 1788
+      md5: 005b06508f3c7b6c61228f88746c3666
+      size: 2511
     params:
       params.yaml:
         entrainement:
@@ -50,8 +50,8 @@ stages:
     outs:
     - path: metriques.json
       hash: md5
-      md5: 7ca59db14c271f00a7f6ba61d4a9d2e6
-      size: 114
+      md5: 73ee28de67e6bbc40c52907bfdede9a0
+      size: 162
     - path: modeles/modele_final.pkl
       hash: md5
       md5: 8c7f55fd2c9f4260ab24b462ed594df4

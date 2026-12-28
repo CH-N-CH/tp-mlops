@@ -11,3 +11,4 @@ pyyaml
 joblib
 pytest
 httpx
+sqlalchemy<2.1
