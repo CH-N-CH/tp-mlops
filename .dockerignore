@@ -1,0 +1,8 @@
+.venv
+.git
+.dvc
+mlruns
+mlflow.db
+data
+tests
+__pycache__
