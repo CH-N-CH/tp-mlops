@@ -1,0 +1,44 @@
+name: CI-CD-CT
+on:
+  push:
+    paths: ["src/**", "api/**", "params.yaml", "dvc.yaml"]
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [derive-detectee]
+
+jobs:
+  entrainer-evaluer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: dvc repro --force
+      - run: python src/evaluer.py
+      - run: python -m pytest -v
+      - uses: actions/upload-artifact@v6
+        with:
+          name: modele
+          path: modeles/modele_final.pkl
+
+  livrer:
+    needs: entrainer-evaluer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          name: modele
+          path: modeles
+      - run: |
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/api-modele-ml:$GITHUB_SHA
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker build -t $IMAGE .
+          docker push $IMAGE
